@@ -1,0 +1,49 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Categoria {
+  id       String    @id @default(cuid())
+  nombre   String    @unique
+  slug     String    @unique
+  carteras Cartera[]
+
+  @@map("categorias")
+}
+
+model Cartera {
+  id           String     @id @default(cuid())
+  nombre       String
+  slug         String     @unique
+  descripcion  String?
+  // Precios en pesos, sin centavos. Sin precio, la web muestra "Consultar precio".
+  precio       Int?
+  precioOferta Int?       @map("precio_oferta")
+  // Foto principal (la primera de `imagenes`): la usan las tarjetas del listado.
+  imagenUrl    String     @default("") @map("imagen_url")
+  imagenes     String[]   @default([])
+  colores      String[]   @default([])
+  material     String?
+  medidas      String?
+  // "nuevo" | "mas-vendido": la etiqueta que se ve sobre la foto. Sin etiqueta, null.
+  etiqueta     String?
+  // null: no se muestra el stock. 0: sin stock.
+  stock        Int?
+  destacada    Boolean    @default(false)
+  activa       Boolean    @default(true)
+  categoriaId  String?    @map("categoria_id")
+  categoria    Categoria? @relation(fields: [categoriaId], references: [id], onDelete: SetNull)
+  createdAt    DateTime   @default(now()) @map("created_at")
+  updatedAt    DateTime   @updatedAt @map("updated_at")
+
+  @@index([activa, destacada])
+  @@index([categoriaId])
+  @@map("carteras")
+}

@@ -1,0 +1,45 @@
+/* Giulietta · tokens de marca.
+   Son los únicos colores de la web: no uses colores sueltos. */
+
+:root {
+  /* Base */
+  --crema: #f5f0eb; /* fondo principal */
+  --nude: #efddd3; /* secciones alternas, fotos */
+
+  /* Principal */
+  --dusty-rose: #8a5559; /* logo, títulos, botones, footer */
+
+  /* Acentos: fondos de fotos, chips, recuadros. NUNCA texto sobre fondo claro (salvo vainilla y pastel, que son fondos) */
+  --rosa-pastel: #f5c8c2;
+  --salvia: #c9c396;
+  --vainilla: #f3e8d2;
+  --rosa-viejo: #dbaa9a;
+  --caramelo: #a48b6d;
+
+  /* Profundos: bandas y contraste */
+  --oliva: #484a36; /* menú, precios, bloque "diseño propio", texto de párrafos */
+  --hojal: #846751; /* banda de productos, texto secundario */
+
+  /* Piso del hero en el celular: la foto se funde en este tono */
+  --piso-hero: #ead8c4;
+
+  /* Derivados: solo mezclas de la paleta */
+  --dusty-rose-hover: color-mix(in oklab, var(--dusty-rose), black 8%);
+  --oliva-hover: color-mix(in oklab, var(--oliva), black 8%);
+  --linea: color-mix(in oklab, var(--rosa-viejo) 60%, var(--crema)); /* separadores finos */
+
+  /* Tipografía */
+  --fuente-acento: 'Parisienne', cursive;
+  --fuente-titulo: 'Cormorant Garamond', 'Times New Roman', serif;
+  --fuente-texto: 'Montserrat', system-ui, sans-serif;
+
+  /* Forma */
+  --radio-pill: 999px;
+  --radio-tarjeta: 18px;
+  --radio-recuadro: 14px;
+  --arco: 999px 999px 0 0; /* medio punto, apoyado sobre la base */
+
+  /* Movimiento */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}

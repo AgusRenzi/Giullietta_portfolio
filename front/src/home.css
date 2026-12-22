@@ -1,0 +1,767 @@
+/* Giulietta — encabezado y home.
+   Primero el celular · tablet desde 900 px · compu desde 1101 px.
+   Ritmo de color: hero con foto · categorías crema · más elegidos marrón · diseños hechos para vos oliva. */
+
+/* ------------------------------------------------------------------ */
+/* Encabezados                                                         */
+/* ------------------------------------------------------------------ */
+
+.encabezado__icono {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--dusty-rose);
+  cursor: pointer;
+}
+
+.encabezado__icono .icono {
+  width: 24px;
+  height: 24px;
+}
+
+.encabezado__icono--deco {
+  cursor: default;
+}
+
+.encabezado__nav {
+  display: none;
+}
+
+.encabezado__nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--oliva);
+  font-size: 16px;
+  text-decoration: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .encabezado__nav a:hover {
+    color: var(--dusty-rose);
+  }
+}
+
+.encabezado__whatsapp {
+  display: none;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 28px;
+  border: 1px solid var(--dusty-rose);
+  border-radius: var(--radio-pill);
+  background: var(--crema);
+  color: var(--dusty-rose);
+  font: 500 13px / 1 var(--fuente-texto);
+  letter-spacing: 0.2em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    transform 160ms var(--ease-out);
+}
+
+.encabezado__whatsapp:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .encabezado__whatsapp:hover {
+    background: var(--dusty-rose);
+    color: var(--crema);
+  }
+}
+
+.encabezado__hamburguesa {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--dusty-rose);
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out);
+}
+
+.encabezado__hamburguesa:active {
+  transform: scale(0.97);
+}
+
+.encabezado__hamburguesa .icono {
+  width: 22px;
+  height: 22px;
+}
+
+.encabezado__derecha {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+/* Encabezado del hero: sin logo (el logo está en el arco), transparente sobre la foto. */
+
+.encabezado-hero {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 12px;
+}
+
+.encabezado-hero .encabezado__hamburguesa {
+  background: var(--crema);
+}
+
+/* Encabezado fijo: aparece al bajar 640 px en la home; en las otras páginas está siempre. */
+
+.encabezado-fijo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 8px 12px;
+  border-bottom: 1px solid color-mix(in oklab, var(--dusty-rose) 15%, transparent);
+  background: var(--crema);
+  visibility: hidden;
+  transform: translateY(-100%);
+  transition:
+    transform 260ms var(--ease-out),
+    visibility 0s linear 260ms;
+}
+
+.encabezado-fijo.es-visible {
+  visibility: visible;
+  transform: none;
+  transition: transform 260ms var(--ease-out);
+}
+
+.encabezado-fijo--siempre {
+  position: sticky;
+  visibility: visible;
+  transform: none;
+  transition: none;
+}
+
+.encabezado-fijo__izquierda {
+  display: flex;
+  align-items: center;
+}
+
+.encabezado-fijo__logo {
+  display: flex;
+  align-items: center;
+  width: 120px;
+  min-height: 44px;
+}
+
+/* Menú del celular: pantalla completa con links grandes y WhatsApp al pie. */
+
+.menu-celu {
+  --foco: var(--dusty-rose);
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 12px calc(24px + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  background: var(--crema);
+  animation: aparecer 200ms ease-out both;
+}
+
+.menu-celu__cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.menu-celu__logo {
+  width: 130px;
+  margin-left: 8px;
+}
+
+.menu-celu nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 40px 12px 32px;
+}
+
+.menu-celu nav a {
+  display: flex;
+  align-items: center;
+  min-height: 60px;
+  color: var(--dusty-rose);
+  font: 400 36px / 1.1 var(--fuente-titulo);
+  text-decoration: none;
+}
+
+.menu-celu .boton {
+  min-height: 56px;
+  margin-top: auto;
+  font-size: 14px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Hero: foto de fondo, GIULIETTA gigante y el arco con el logo         */
+/* ------------------------------------------------------------------ */
+
+.hero {
+  position: relative;
+  height: 840px;
+  overflow: hidden;
+  background: var(--piso-hero);
+}
+
+/* La riñonera está a la derecha de la foto: en tablet y escritorio el arco va a la izquierda.
+   En el celular la foto ocupa la parte de arriba, encuadrada sobre la cartera, y se funde con el piso. */
+.hero__fondo {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  width: 100%;
+  height: 510px;
+  object-fit: cover;
+  object-position: 84% 50%;
+  -webkit-mask-image: linear-gradient(#000 90%, transparent);
+  mask-image: linear-gradient(#000 90%, transparent);
+}
+
+.hero__marca {
+  position: absolute;
+  top: 84px;
+  left: 50%;
+  z-index: 2;
+  width: 92%;
+  opacity: 0.42;
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+.hero__arco {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  z-index: 3;
+  width: min(88vw, 360px);
+  height: 380px;
+  translate: -50% 0;
+}
+
+.hero__arco::before,
+.hero__arco::after {
+  content: '';
+  position: absolute;
+  border-radius: 999px 999px 0 0;
+}
+
+.hero__arco::before {
+  inset: 0;
+  background: var(--crema);
+}
+
+/* Línea interior bordó fina, a 16 px del borde. */
+.hero__arco::after {
+  inset: 16px 16px 0;
+  border: 1px solid color-mix(in oklab, var(--dusty-rose) 35%, transparent);
+  border-bottom: 0;
+}
+
+.hero__contenido {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+  padding-top: 76px;
+}
+
+.hero__marca-titulo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.hero__marca-titulo h1 {
+  display: flex;
+  justify-content: center;
+  width: 230px;
+  max-width: 72%;
+}
+
+.hero__frase {
+  color: var(--dusty-rose);
+  font: 400 20px / 1.2 var(--fuente-titulo);
+}
+
+.hero__boton {
+  min-height: 54px;
+  padding: 0 34px;
+  gap: 14px;
+  font-size: 14px;
+  letter-spacing: 0.22em;
+}
+
+/* Carga del hero: el arco crece desde abajo, después entran el logo, la frase y el botón. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero__fondo {
+    animation: hero-fondo 1600ms var(--ease-out) both;
+  }
+
+  .hero__marca {
+    animation: aparecer 1400ms ease-out both;
+  }
+
+  .hero__arco {
+    animation: arco-crece 900ms var(--ease-out) 150ms both;
+  }
+
+  .hero__entra {
+    animation: sube 600ms var(--ease-out) both;
+  }
+
+  .hero__entra--1 { animation-delay: 650ms; }
+  .hero__entra--2 { animation-delay: 800ms; }
+}
+
+/* Sin movimiento: el arco y su contenido aparecen con un fundido corto, sin desplazarse. */
+@media (prefers-reduced-motion: reduce) {
+  .hero__arco,
+  .hero__entra {
+    animation: aparecer 400ms ease-out both;
+  }
+}
+
+@keyframes hero-fondo {
+  from { transform: scale(1.06); }
+  to { transform: scale(1); }
+}
+
+@keyframes arco-crece {
+  from { clip-path: inset(100% 0 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes sube {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Nuestras categorías                                                 */
+/* ------------------------------------------------------------------ */
+
+.categorias {
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: 72px var(--margen) 80px;
+}
+
+.categorias .titulo-seccion {
+  margin-bottom: 40px;
+}
+
+.categorias__grilla {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 16px;
+}
+
+/* Con 5 categorías, la última queda centrada sola abajo. */
+.categorias__grilla > :last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: calc(50% - 8px);
+}
+
+/* ------------------------------------------------------------------ */
+/* Los más elegidos: banda marrón con tarjetas crema                   */
+/* ------------------------------------------------------------------ */
+
+.banda-productos {
+  --foco: var(--crema);
+  padding: 72px 0 80px;
+  background: var(--hojal);
+  color: var(--crema);
+}
+
+.banda-productos__cabecera {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  max-width: 1440px;
+  margin: 0 auto 52px;
+  padding: 0 var(--margen);
+  text-align: center;
+}
+
+.banda-productos__cabecera h2 {
+  color: var(--crema);
+}
+
+.banda-productos__etiqueta,
+.banda-productos .enlace-mayus {
+  color: var(--crema);
+  font-size: 13px;
+}
+
+.banda-productos .carrusel {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.banda-productos .carrusel__pista {
+  grid-auto-columns: min(76vw, 300px);
+  gap: 16px;
+  margin: 0;
+  padding: 4px var(--margen) 8px;
+}
+
+.banda-productos .carrusel__pista .tarjeta {
+  padding-inline: 14px;
+}
+
+.banda-productos__aviso {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  padding: 0 var(--margen);
+  text-align: center;
+}
+
+.banda-productos .esqueleto {
+  background: color-mix(in oklab, var(--crema) 30%, var(--hojal));
+}
+
+/* ------------------------------------------------------------------ */
+/* Diseños hechos para vos: foto a la izquierda, texto sobre oliva      */
+/* ------------------------------------------------------------------ */
+
+.partida {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  background: var(--oliva);
+}
+
+.partida__foto {
+  min-height: 360px;
+}
+
+/* La foto llena su mitad sin estirar la sección; encuadrada sobre la mochila. */
+.partida__foto img {
+  position: absolute;
+  inset: 0;
+  object-position: 55% 45%;
+}
+
+.partida__foto .foto__etiqueta {
+  left: 24px;
+  bottom: 22px;
+  color: var(--crema);
+  opacity: 1;
+}
+
+.partida__texto {
+  --foco: var(--crema);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 64px 24px 180px;
+  overflow: hidden;
+  color: var(--crema);
+}
+
+.partida__texto h2 {
+  max-width: 420px;
+  margin-bottom: 22px;
+  color: var(--crema);
+  font-size: clamp(42px, 6.5vw, 64px);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.partida__texto p {
+  max-width: 420px;
+  margin-bottom: 40px;
+  color: color-mix(in oklab, var(--crema) 90%, var(--oliva));
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.partida__texto .enlace-subrayado {
+  position: relative;
+  z-index: 1;
+  color: var(--crema);
+  font-size: 14px;
+  letter-spacing: 0.22em;
+}
+
+/* Rama de flores blanca, abajo a la derecha: nunca encima del texto. */
+.partida__floral {
+  position: absolute;
+  right: -40px;
+  bottom: 0;
+  width: 72%;
+  max-width: 560px;
+  opacity: 0.35;
+}
+
+/* ------------------------------------------------------------------ */
+/* Botón flotante de WhatsApp: siempre visible                          */
+/* ------------------------------------------------------------------ */
+
+.flotante {
+  --foco: var(--dusty-rose);
+  position: fixed;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--dusty-rose);
+  box-shadow: 0 6px 20px color-mix(in oklab, var(--oliva) 25%, transparent);
+  color: var(--crema);
+  transition:
+    background-color 200ms ease,
+    transform 160ms var(--ease-out);
+}
+
+.flotante .icono {
+  width: 28px;
+  height: 28px;
+}
+
+.flotante:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .flotante:hover {
+    background: var(--dusty-rose-hover);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Tablet (desde 900 px): menú visible, hero con la foto completa       */
+/* ------------------------------------------------------------------ */
+
+@media (min-width: 900px) {
+  .encabezado__nav {
+    display: flex;
+    gap: 28px;
+  }
+
+  .encabezado__hamburguesa {
+    display: none;
+  }
+
+  .encabezado__whatsapp {
+    display: inline-flex;
+    margin-left: 10px;
+  }
+
+  .encabezado__derecha {
+    gap: 10px;
+  }
+
+  .encabezado-hero {
+    padding: 28px 40px;
+  }
+
+  .encabezado-hero .encabezado__whatsapp {
+    min-height: 52px;
+    padding: 0 32px;
+    font-size: 14px;
+  }
+
+  .encabezado-fijo {
+    padding: 12px 40px;
+  }
+
+  .encabezado-fijo .encabezado__nav a {
+    font-size: 15px;
+  }
+
+  .encabezado-fijo__logo {
+    width: 150px;
+  }
+
+  .hero {
+    height: 880px;
+    background: none;
+  }
+
+  .hero__fondo {
+    inset: 0;
+    height: 100%;
+    object-position: 70% 50%;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .hero__marca {
+    top: 130px;
+    width: min(90%, 1300px);
+  }
+
+  .hero__arco {
+    left: 40px;
+    width: 440px;
+    height: 530px;
+    translate: none;
+  }
+
+  .hero__contenido {
+    gap: 38px;
+    padding-top: 64px;
+  }
+
+  .hero__marca-titulo h1 {
+    width: 290px;
+  }
+
+  .hero__frase {
+    font-size: 24px;
+  }
+
+  .categorias {
+    padding-block: 112px 120px;
+  }
+
+  .categorias .titulo-seccion {
+    margin-bottom: 64px;
+  }
+
+  .categorias__grilla {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+  }
+
+  .categorias__grilla > :last-child:nth-child(odd) {
+    grid-column: auto;
+    justify-self: stretch;
+    width: auto;
+  }
+
+  .banda-productos {
+    padding-block: 112px 120px;
+  }
+
+  .banda-productos__cabecera {
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 24px;
+    text-align: left;
+  }
+
+  .banda-productos__etiqueta {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+  }
+
+  .banda-productos__cabecera h2 {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .banda-productos .enlace-mayus {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+  }
+
+  .banda-productos .carrusel__pista {
+    grid-auto-columns: 300px;
+    gap: 26px;
+  }
+
+  .banda-productos .flechas {
+    inset: 42% 12px auto;
+  }
+
+  .partida {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .partida__foto {
+    min-height: 720px;
+  }
+
+  .partida__texto {
+    justify-content: center;
+    min-height: 720px;
+    padding: 80px clamp(24px, 7vw, 110px);
+  }
+
+  .flotante {
+    right: 24px;
+    bottom: 24px;
+    width: 60px;
+    height: 60px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Compu (desde 1101 px)                                               */
+/* ------------------------------------------------------------------ */
+
+@media (min-width: 1101px) {
+  .encabezado__nav {
+    gap: 44px;
+  }
+
+  .encabezado-hero {
+    padding: 36px var(--margen);
+  }
+
+  .encabezado-fijo {
+    padding-inline: var(--margen);
+  }
+
+  .hero__arco {
+    left: clamp(24px, 9vw, 150px);
+    width: 500px;
+    height: 570px;
+  }
+
+  .hero__marca-titulo h1 {
+    width: 340px;
+  }
+
+  .categorias__grilla {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 34px;
+  }
+
+  .categorias__grilla[data-cantidad='4'] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
